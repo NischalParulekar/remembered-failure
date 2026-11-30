@@ -1,6 +1,6 @@
 # HANDOFF: where the EMA work stands
 
-Last updated 29 Nov 2026, ~21:20 IST. The repo was renamed from `EMA` to `remembered-failure` (the old URL redirects).
+Last updated 30 Nov 2026, ~21:30 IST. The repo was renamed from `EMA` to `remembered-failure` (the old URL redirects).
 
 ## Done (all committed and pushed)
 - Repo restructured, README written with pre-registered H1–H4. Pilots 1 and 2 done ([results/README.md](results/README.md)).
@@ -11,8 +11,8 @@ Last updated 29 Nov 2026, ~21:20 IST. The repo was renamed from `EMA` to `rememb
 
 ## In progress: Qwen confirmatory run on Kaggle
 - Kernel: `claude01012000/ema-confirmatory-qwen3-4b` (private). Logs dataset: `claude01012000/ema-confirmatory-logs` (private).
-- Progress: **1,607/2,060 unique finished samples after session 6** (kernel version 8, 22 Nov ~16:20–20:52 IST, `DEADLINE_HOURS = 4.5` to fit what was left of this week's quota). Session 6 added only 91 (~20/hour, against ~36/hour in session 5 and ~17/hour in session 4), so the rate varies by session. The logs dataset was versioned "after session 6 (1607/2060)"; local recounts of both the kernel output and the uploaded folder give 1,607. The remaining 453 need ~13–23 GPU-hours: 2 sessions after the reset, possibly a short third.
-- **Session 7 pushed 29 Nov ~21:20 IST as kernel version 9** (`DEADLINE_HOURS = 11.0`, dataset "after session 6"); it was queued, and it is the only active version. The quota reset on 28 Nov, giving 30 h until Sat 5 Dec 05:30 IST, so session 8 can follow straight after the session 7 handover. Watcher: `EMA-work/session_watch.py v9`.
+- Progress: **1,945/2,060 unique finished samples after session 7** (kernel version 9, pushed 29 Nov ~21:20 IST, stopped at its 11-hour limit). Session 7 added 338 (~31/hour). Earlier sessions: 4 +182, 5 +400, 6 +91 (4.5 h). The logs dataset was versioned "after session 7 (1945/2060)"; local recounts of the kernel output and the uploaded folder both give 1,945. The remaining 115 need ~4 GPU-hours: one more session.
+- **Next: session 8** (push `EMA-work/ckernel` unchanged, 11.0 h limit; it stops by itself once all 2,060 are done). Quota: ~11 h used of 30 until Sat 5 Dec 05:30 IST, so it fits. Pushing needs Nischal's OK in chat.
 - **Session 6 incident (22 Nov):** version 7 was pushed by mistake with the 11-hour limit, a minute before version 8. Both ran from ~16:20 IST, resuming from the same samples, at 2× quota burn, which would have used up the quota ~20:00 and killed both before saving. Nischal cancelled version 7 in the Kaggle web UI at ~17:30. The API's cancel call needs a session id that no API call returns. Per-version status works: `version_label="v<N>"` (`EMA-work/session_watch.py <label>`).
 - **The quota API's `timeUsed` wraps at 24 h.** It read 23.93 h at 17:00 and 0.10 h at 17:05, which looked like a reset; the Kaggle quota page showed 26 h 46 m used at ~19:20. Trust the Kaggle quota page (reset Sat 00:00 UTC = 05:30 IST).
 - **Quota API:** `kagglesdk`'s `get_accelerator_quota_statistics` (`EMA-work/quota_watch.py`). `timeUsed` comes back in an odd format, e.g. `80980.375.0s`, and wraps at 24 h (see above).
@@ -23,7 +23,7 @@ Last updated 29 Nov 2026, ~21:20 IST. The repo was renamed from `EMA` to `rememb
   2. Replace the dataset folder's contents (keep `dataset-metadata.json`) with `<dir>/logs/confirmatory_qwen3-4b/`. Inspect deletes superseded logs when it retries, so the kernel's log folder is the full state; don't merge. The folder needs `dataset-metadata.json` (id `claude01012000/ema-confirmatory-logs`). Copy `.eval-set-id` to `eval-set-id.txt`, because Kaggle drops dotfiles.
   3. Run `kaggle datasets version -p <folder> -m "after session N"`, using a **relative** path; Git Bash absolute paths get mangled.
   4. Run `kaggle kernels push -p <kernel dir> --accelerator NvidiaTeslaT4`. The kernel metadata must list the dataset in `dataset_sources`.
-- Expected: sessions 7 and 8 back to back from 29 Nov should finish the remaining 453 samples (possibly a short third session). Complete around 30 Nov–1 Dec. Then run the H2 confirmatory replay (2–3 GPU-hours), which also needs that week's quota.
+- Expected: session 8 finishes the run (~4–5 h). Then the H2 confirmatory replay (2–3 GPU-hours) fits in the same week's quota. Then run the H2 confirmatory replay (2–3 GPU-hours), which also needs that week's quota.
 
 ## Write-up
 - Report skeleton started 22 Nov: [docs/report.md](docs/report.md). Completed work is filled in; every Qwen and H2 confirmatory result is a [TBD] placeholder, to be filled only from the frozen analyses on complete data.
