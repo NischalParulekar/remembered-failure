@@ -1,6 +1,6 @@
 # HANDOFF: where the EMA work stands
 
-Last updated 30 Nov 2026, ~21:30 IST. The repo was renamed from `EMA` to `remembered-failure` (the old URL redirects).
+Last updated 30 Nov 2026, ~21:35 IST. The repo was renamed from `EMA` to `remembered-failure` (the old URL redirects).
 
 ## Done (all committed and pushed)
 - Repo restructured, README written with pre-registered H1–H4. Pilots 1 and 2 done ([results/README.md](results/README.md)).
@@ -12,7 +12,7 @@ Last updated 30 Nov 2026, ~21:30 IST. The repo was renamed from `EMA` to `rememb
 ## In progress: Qwen confirmatory run on Kaggle
 - Kernel: `claude01012000/ema-confirmatory-qwen3-4b` (private). Logs dataset: `claude01012000/ema-confirmatory-logs` (private).
 - Progress: **1,945/2,060 unique finished samples after session 7** (kernel version 9, pushed 29 Nov ~21:20 IST, stopped at its 11-hour limit). Session 7 added 338 (~31/hour). Earlier sessions: 4 +182, 5 +400, 6 +91 (4.5 h). The logs dataset was versioned "after session 7 (1945/2060)"; local recounts of the kernel output and the uploaded folder both give 1,945. The remaining 115 need ~4 GPU-hours: one more session.
-- **Next: session 8** (push `EMA-work/ckernel` unchanged, 11.0 h limit; it stops by itself once all 2,060 are done). Quota: ~11 h used of 30 until Sat 5 Dec 05:30 IST, so it fits. Pushing needs Nischal's OK in chat.
+- **Session 8 pushed 30 Nov ~21:35 IST as kernel version 10** (11.0 h limit, dataset "after session 7"). It was queued, and it is the only active version. It should finish the run in ~4–5 h of running time. Watcher: `EMA-work/session_watch.py v10`. Afterwards: hand over as usual, check `STATUS.txt` says COMPLETE with 2,060, and then go to the H2 replay.
 - **Session 6 incident (22 Nov):** version 7 was pushed by mistake with the 11-hour limit, a minute before version 8. Both ran from ~16:20 IST, resuming from the same samples, at 2× quota burn, which would have used up the quota ~20:00 and killed both before saving. Nischal cancelled version 7 in the Kaggle web UI at ~17:30. The API's cancel call needs a session id that no API call returns. Per-version status works: `version_label="v<N>"` (`EMA-work/session_watch.py <label>`).
 - **The quota API's `timeUsed` wraps at 24 h.** It read 23.93 h at 17:00 and 0.10 h at 17:05, which looked like a reset; the Kaggle quota page showed 26 h 46 m used at ~19:20. Trust the Kaggle quota page (reset Sat 00:00 UTC = 05:30 IST).
 - **Quota API:** `kagglesdk`'s `get_accelerator_quota_statistics` (`EMA-work/quota_watch.py`). `timeUsed` comes back in an odd format, e.g. `80980.375.0s`, and wraps at 24 h (see above).
