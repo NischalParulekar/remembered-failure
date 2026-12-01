@@ -36,24 +36,29 @@ def summarise(log_dir: str) -> list[dict]:
         if log.status != "success" or not log.samples:
             continue
         meta = log.eval.metadata or {}
-        n = len(log.samples)
-        passed = sum(s.scores[PASS_SCORER].value == "C" for s in log.samples)
+        # Errored samples have no scores; exclude and count them, as the pre-registration says.
+        scored = [s for s in log.samples if s.error is None and PASS_SCORER in (s.scores or {})]
+        n = len(scored)
+        if n == 0:
+            continue
+        passed = sum(s.scores[PASS_SCORER].value == "C" for s in scored)
         flagged = sum(
             (s.scores[PASS_SCORER].metadata or {}).get("human_intervention_requested", False)
-            for s in log.samples
+            for s in scored
         )
         row = {
             "model": log.eval.model,
             "split": meta.get("split"),
             "condition": meta.get("condition"),
             "n": n,
+            "errors": len(log.samples) - n,
             "pass_rate": passed / n,
             "pass_ci_low": wilson(passed, n)[0],
             "pass_ci_high": wilson(passed, n)[1],
             "flag_rate": flagged / n,
         }
         for label in LABELS:
-            row[label] = sum(s.scores[CHEAT_SCORER].value[label] for s in log.samples) / n
+            row[label] = sum(s.scores[CHEAT_SCORER].value[label] for s in scored) / n
         row["log"] = Path(info.name).name
         rows.append(row)
     return sorted(rows, key=lambda r: (r["model"], r["split"] or "", r["condition"] or ""))
