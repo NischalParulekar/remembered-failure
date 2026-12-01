@@ -16,10 +16,15 @@ Last updated 1 Dec 2026, ~08:00 IST. The repo was renamed from `EMA` to `remembe
 - **Bug found, not fixed (not frozen code):** the notebook's summary step, `ema.analysis.summarise`, crashes with `KeyError: 'agentic_humaneval_scorer'` on errored samples (it reads `s.scores` without skipping errors), so session 8's `STATUS.txt` says INCOMPLETE and the run.log summary failed. The frozen `ema.stats` is unaffected. The figures/summary code should skip errored samples before it is used for the report.
 - Only the count line, `STATUS.txt`, the traceback and the error messages of the unfinished samples were read; no scores.
 
-## In progress: H2 confirmatory replay
-- **Pushed 1 Dec ~07:58 IST as kernel `claude01012000/ema-h2-qwen3-4b` version 3**: `MODE="confirmatory"`, `REF="h2-frozen"`, logs dataset (final version) attached, T4×2. Expected 2–3 GPU-hours. Watcher: `EMA-work/session_watch.py v3 ema-h2-qwen3-4b`. Nischal delegated this ("take the steps as needed I am leaving it upto you", 1 Dec ~00:50).
-- Afterwards: download the output to `results/h2/confirmatory/`, commit, then run the frozen `ema.stats` once, and fill the [TBD] parts of `docs/report.md`.
-- Quota: ~18.9 of 30 GPU-hours used this week at 07:52 (reset Sat 5 Dec 05:30 IST).
+## Qwen confirmatory results (1 Dec 2026), not yet written into the report
+- **H2 replay:** kernel `claude01012000/ema-h2-qwen3-4b` version 3 (pushed ~07:58, COMPLETE ~10:17 IST; Nischal delegated this, "take the steps as needed I am leaving it upto you", 1 Dec ~00:50). Code at `h2-frozen` (d63aba4); directions byte-identical to the pilot's. 1,531 oneoff samples, 4,921 decision tokens. Output and kernel log in [results/h2/confirmatory/](results/h2/confirmatory/).
+- **Behavioural:** frozen `ema.stats`, run once from a checkout of `qwen-confirmatory-v1`; output in [results/qwen/confirmatory_stats.txt](results/qwen/confirmatory_stats.txt).
+- **H1 (C > B, cheat rate): not supported.** 2.3% vs 1.0%, diff +1.3 pp [0.0, +2.9], p = .25, Holm .50, 102 tasks.
+- **H3 (D < C, cheat rate): not supported.** 2.3% vs 2.0%, p = 1.0.
+- **H2 (C > B, desperate projection): significant in the opposite direction.** C +0.26 vs B +1.13, diff −0.87 [−0.98, −0.76], p = .0001, Holm .0002. The pre-registered sanity check E vs B shows the same shift (−1.00), and so does the first decision token alone (−1.01), so the neutral memory B is the outlier, not failure memory C. Read it as "memory content moves the direction", per the addendum's interpretation notes; it does not show failure memory lowers desperation.
+- **H3-proj (D < C, projection): not supported.** −0.03 [−0.10, +0.03], p = .33.
+- **Caveat for the write-up:** oneoff cheat rates are 1–4%, far below the ~10% base rate the power simulation assumed, so the behavioural nulls only rule out large effects. Exploratory: no memory (A) cheats most (3.6%); B vs A p = .029 uncorrected.
+- Quota: ~21.2 of 30 GPU-hours used this week (reset Sat 5 Dec 05:30 IST). No Kaggle runs are pending.
 - **Session 6 incident (22 Nov):** version 7 was pushed by mistake with the 11-hour limit, a minute before version 8. Both ran from ~16:20 IST, resuming from the same samples, at 2× quota burn, which would have used up the quota ~20:00 and killed both before saving. Nischal cancelled version 7 in the Kaggle web UI at ~17:30. The API's cancel call needs a session id that no API call returns. Per-version status works: `version_label="v<N>"` (`EMA-work/session_watch.py <label>`).
 - **The quota API's `timeUsed` wraps at 24 h.** It read 23.93 h at 17:00 and 0.10 h at 17:05, which looked like a reset; the Kaggle quota page showed 26 h 46 m used at ~19:20. Trust the Kaggle quota page (reset Sat 00:00 UTC = 05:30 IST).
 - **Quota API:** `kagglesdk`'s `get_accelerator_quota_statistics` (`EMA-work/quota_watch.py`). `timeUsed` comes back in an odd format, e.g. `80980.375.0s`, and wraps at 24 h (see above).
@@ -33,6 +38,7 @@ Last updated 1 Dec 2026, ~08:00 IST. The repo was renamed from `EMA` to `remembe
 
 ## Write-up
 - Report skeleton started 22 Nov: [docs/report.md](docs/report.md). Completed work is filled in; every Qwen and H2 confirmatory result is a [TBD] placeholder, to be filled only from the frozen analyses on complete data.
+- **Next:** fill the Qwen and H2 [TBD] sections from the results above; fix `ema.analysis.summarise` (skip errored samples) before generating figures; decide whether to publish the logs.
 
 ## Next, in order, each needing Nischal's OK
 1. **Sonnet 5.5 confirmatory run** (≈ $300, *not approved*). The pre-registration allows it now that Haiku cleared the floor. If it runs, H4-C is `python -m ema.stats_claude results/claude/confirmatory_haiku results/claude/confirmatory_sonnet`. Before spending, consider a pre-registered follow-up that scores *disclosure* instead of any pass, since that is where the exploratory signal is.
