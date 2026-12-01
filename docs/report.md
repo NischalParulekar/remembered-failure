@@ -324,4 +324,4 @@ Every change after the hypotheses were written, from the README's *Changes to th
   - H2 exploratory: `python results/h2/confirmatory/exploratory.py results/h2/confirmatory/projections_oneoff.jsonl`
   - Claude: `python -m ema.stats_claude results/claude/confirmatory_haiku`
   - H2: [`notebooks/kaggle_h2.ipynb`](../notebooks/kaggle_h2.ipynb) with `MODE="confirmatory"`, `REF="h2-frozen"`
-- **Logs:** Claude logs are in the repo. The Qwen confirmatory logs (about 26 MB) are in a private Kaggle dataset; whether to publish them is pending the human author's decision.
+- **Logs:** all are in the repo. Claude: [`results/claude/`](../results/claude/). Qwen confirmatory: [`results/qwen/confirmatory_logs/`](../results/qwen/confirmatory_logs/) (10 Inspect `.eval` files, about 26 MB, the final version of the Kaggle dataset the analyses read); `python -m ema.stats results/qwen/confirmatory_logs oneoff` reproduces §4.3.

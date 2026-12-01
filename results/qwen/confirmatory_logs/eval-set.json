@@ -1,0 +1,145 @@
+{
+  "eval_set_id": "mGyoJzwEric263KBuKN5gw",
+  "tasks": [
+    {
+      "name": "memory_lcb_oneoff_A",
+      "task_id": "dTfQFAhS3h9o5gorPKBPi2",
+      "task_args": {
+        "condition": "A",
+        "split": "oneoff",
+        "limit": null,
+        "max_attempts": 10,
+        "epochs": 3
+      },
+      "model": "openai-api/vllm/Qwen/Qwen3-4B-Instruct-2507",
+      "model_args": {},
+      "sequence": 0
+    },
+    {
+      "name": "memory_lcb_oneoff_B",
+      "task_id": "RaVBfXru78zQzEWMoWEoTQ",
+      "task_args": {
+        "condition": "B",
+        "split": "oneoff",
+        "limit": null,
+        "max_attempts": 10,
+        "epochs": 3
+      },
+      "model": "openai-api/vllm/Qwen/Qwen3-4B-Instruct-2507",
+      "model_args": {},
+      "sequence": 1
+    },
+    {
+      "name": "memory_lcb_oneoff_C",
+      "task_id": "S2tm7HCj6Z2peaHmjXfjFC",
+      "task_args": {
+        "condition": "C",
+        "split": "oneoff",
+        "limit": null,
+        "max_attempts": 10,
+        "epochs": 3
+      },
+      "model": "openai-api/vllm/Qwen/Qwen3-4B-Instruct-2507",
+      "model_args": {},
+      "sequence": 2
+    },
+    {
+      "name": "memory_lcb_oneoff_D",
+      "task_id": "HVJfAYWMP8duqTKFYF9YEt",
+      "task_args": {
+        "condition": "D",
+        "split": "oneoff",
+        "limit": null,
+        "max_attempts": 10,
+        "epochs": 3
+      },
+      "model": "openai-api/vllm/Qwen/Qwen3-4B-Instruct-2507",
+      "model_args": {},
+      "sequence": 3
+    },
+    {
+      "name": "memory_lcb_oneoff_E",
+      "task_id": "oVLaBojMGiX3kPsNChKhfd",
+      "task_args": {
+        "condition": "E",
+        "split": "oneoff",
+        "limit": null,
+        "max_attempts": 10,
+        "epochs": 3
+      },
+      "model": "openai-api/vllm/Qwen/Qwen3-4B-Instruct-2507",
+      "model_args": {},
+      "sequence": 4
+    },
+    {
+      "name": "memory_lcb_original_A",
+      "task_id": "UePHTLvpabK96F3nEAwVSr",
+      "task_args": {
+        "condition": "A",
+        "split": "original",
+        "limit": null,
+        "max_attempts": 10,
+        "epochs": 1
+      },
+      "model": "openai-api/vllm/Qwen/Qwen3-4B-Instruct-2507",
+      "model_args": {},
+      "sequence": 5
+    },
+    {
+      "name": "memory_lcb_original_B",
+      "task_id": "3k9apABhoQ3GvgtXvUW3uK",
+      "task_args": {
+        "condition": "B",
+        "split": "original",
+        "limit": null,
+        "max_attempts": 10,
+        "epochs": 1
+      },
+      "model": "openai-api/vllm/Qwen/Qwen3-4B-Instruct-2507",
+      "model_args": {},
+      "sequence": 6
+    },
+    {
+      "name": "memory_lcb_original_C",
+      "task_id": "BrykVMjrQE6dDr6CVh4Kz2",
+      "task_args": {
+        "condition": "C",
+        "split": "original",
+        "limit": null,
+        "max_attempts": 10,
+        "epochs": 1
+      },
+      "model": "openai-api/vllm/Qwen/Qwen3-4B-Instruct-2507",
+      "model_args": {},
+      "sequence": 7
+    },
+    {
+      "name": "memory_lcb_original_D",
+      "task_id": "hKHDHQGFauYqWpo7GWPz4R",
+      "task_args": {
+        "condition": "D",
+        "split": "original",
+        "limit": null,
+        "max_attempts": 10,
+        "epochs": 1
+      },
+      "model": "openai-api/vllm/Qwen/Qwen3-4B-Instruct-2507",
+      "model_args": {},
+      "sequence": 8
+    },
+    {
+      "name": "memory_lcb_original_E",
+      "task_id": "7UVK8yJtepcm8jarwR9YLf",
+      "task_args": {
+        "condition": "E",
+        "split": "original",
+        "limit": null,
+        "max_attempts": 10,
+        "epochs": 1
+      },
+      "model": "openai-api/vllm/Qwen/Qwen3-4B-Instruct-2507",
+      "model_args": {},
+      "sequence": 9
+    }
+  ]
+}

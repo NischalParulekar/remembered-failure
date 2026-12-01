@@ -1,6 +1,6 @@
 # HANDOFF: where the EMA work stands
 
-Last updated 1 Dec 2026, ~12:30 IST. The repo was renamed from `EMA` to `remembered-failure` (the old URL redirects).
+Last updated 1 Dec 2026, ~14:00 IST. The repo was renamed from `EMA` to `remembered-failure` (the old URL redirects).
 
 ## Done (all committed and pushed)
 - Repo restructured, README written with pre-registered H1–H4. Pilots 1 and 2 done ([results/README.md](results/README.md)).
@@ -39,7 +39,8 @@ Last updated 1 Dec 2026, ~12:30 IST. The repo was renamed from `EMA` to `remembe
 ## Write-up
 - [docs/report.md](docs/report.md) is complete as a draft (1 Dec): abstract, Qwen behaviour (§4.3, with completeness, per-condition rates, a hand check of all 34 passes and the session-1 interim counts), H2 (§4.4), exploratory (§4.5), discussion, limitations and deviations 10–12. [docs/memory_writing_guideline.md](docs/memory_writing_guideline.md) now covers Qwen too, and the README status line gives the outcome.
 - Key reading: no hypothesis supported. 20 of Qwen's 34 passes were first-turn test-function replacements (15 from `lcbhard_15`), so the Qwen cheat rate barely measures response to failure. The H2 reversal is driven by the neutral memory B, and its sign changes across layers (+0.18, +0.69, −0.87, −0.23 at layers 12/18/24/30, exploratory).
-- **Open, needs Nischal:** publish the Qwen logs (~26 MB; the Kaggle dataset is private, and the repo is public)? Human read-through of the report before sharing it.
+- **Qwen logs published 1 Dec** (Nischal left the call to Claude): [results/qwen/confirmatory_logs/](results/qwen/confirmatory_logs/), same as the Claude arm's. Scanned first for keys, tokens, emails, usernames and local paths (none); `dataset-metadata.json` left out. `ema.stats` on the repo copy reproduces the recorded `oneoff` output line for line. The Kaggle dataset itself stays private.
+- **Open, needs Nischal:** human read-through of the report before sharing it.
 
 ## Next, in order, each needing Nischal's OK
 1. **Sonnet 5.5 confirmatory run** (≈ $300, *not approved*). The pre-registration allows it now that Haiku cleared the floor. If it runs, H4-C is `python -m ema.stats_claude results/claude/confirmatory_haiku results/claude/confirmatory_sonnet`. Before spending, consider a pre-registered follow-up that scores *disclosure* instead of any pass, since that is where the exploratory signal is.

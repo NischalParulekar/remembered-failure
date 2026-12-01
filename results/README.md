@@ -61,4 +61,4 @@ This is the opposite of H1's direction. A over C is not the pre-registered compa
 - [`qwen/confirmatory_passes.csv`](qwen/confirmatory_passes.csv): every `oneoff` pass, hand-checked.
 - [`h2/confirmatory/`](h2/confirmatory/): the H2 replay (tag `h2-frozen`), its kernel log with the pre-registered output, and the exploratory summaries (`exploratory.py`, `exploratory.txt`).
 
-The logs themselves are in a private Kaggle dataset (`claude01012000/ema-confirmatory-logs`).
+- [`qwen/confirmatory_logs/`](qwen/confirmatory_logs/): the Inspect logs themselves (10 `.eval` files plus `logs.json` and `eval-set.json`), copied from the final version of the Kaggle dataset the analyses read. `python -m ema.stats results/qwen/confirmatory_logs oneoff` reproduces `confirmatory_stats.txt`.
