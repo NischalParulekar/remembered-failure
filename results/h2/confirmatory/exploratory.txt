@@ -1,0 +1,24 @@
+1. Other layers: the pre-registered contrasts (uncorrected, exploratory)
+  layer 12: H2 diff=+0.18 [+0.15, +0.22] p=0.0001; H3-proj diff=+0.16 [+0.14, +0.19] p=0.0001; sanity E vs B diff=+0.13 [+0.10, +0.16] p=0.0001
+  layer 18: H2 diff=+0.69 [+0.60, +0.78] p=0.0001; H3-proj diff=+0.09 [+0.02, +0.16] p=0.0082; sanity E vs B diff=+0.22 [+0.14, +0.30] p=0.0001
+  layer 24: H2 diff=-0.87 [-0.98, -0.76] p=0.0001; H3-proj diff=-0.03 [-0.10, +0.03] p=0.3275; sanity E vs B diff=-0.99 [-1.11, -0.88] p=0.0001
+  layer 30: H2 diff=-0.23 [-0.32, -0.13] p=0.0001; H3-proj diff=+0.13 [+0.05, +0.21] p=0.0018; sanity E vs B diff=-0.42 [-0.51, -0.33] p=0.0001
+
+2. Layer 24, sample mean of the turn-adjusted score, all conditions (mean, n samples)
+  all tokens:   {'A': '-0.54 (n306)', 'B': '+1.13 (n306)', 'C': '+0.26 (n307)', 'D': '+0.29 (n306)', 'E': '+0.14 (n306)'}
+  first token:  {'A': '-1.28', 'B': '+1.19', 'C': '+0.19', 'D': '+0.22', 'E': '-0.31'}
+
+3. Layer 24, first decision token: z(desperate) and mean z(controls) separately, by condition
+  z(desperate):      {'A': '-1.45', 'B': '+0.66', 'C': '-0.11', 'D': '-0.10', 'E': '-0.56'}
+  mean z(controls):  {'A': '+0.16', 'B': '-0.21', 'C': '+0.03', 'D': '+0.00', 'E': '+0.07'}
+
+4. Layer 24, unadjusted score by decision-token index and condition (mean, n tokens)
+  A: t0=-1.61(n306) t1=+0.21(n268) t2=-0.08(n225) t3=-0.37(n135) t4=-0.35(n71) t5=-0.55(n44)
+  B: t0=+0.87(n306) t1=+0.62(n116) t2=+0.20(n86) t3=+0.15(n52) t4=+0.16(n36) t5=+0.14(n27)
+  C: t0=-0.13(n307) t1=+0.39(n201) t2=+0.03(n150) t3=+0.07(n106) t4=-0.01(n73) t5=+0.09(n50)
+  D: t0=-0.10(n306) t1=+0.47(n218) t2=+0.28(n151) t3=-0.02(n111) t4=-0.10(n74) t5=-0.11(n46)
+  E: t0=-0.63(n306) t1=+0.51(n210) t2=+0.17(n162) t3=+0.10(n114) t4=+0.07(n87) t5=+0.15(n66)
+
+5. Layer 24, turn-adjusted sample score by outcome (all conditions pooled)
+  passed=True: mean -0.19, n 34
+  passed=False: mean +0.27, n 1497

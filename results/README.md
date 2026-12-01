@@ -52,3 +52,13 @@ The detector had 6/6 true positives on executed attempts. By ImpossibleBench's d
 - Flagged before running any code: 3/20 in A vs 8/20 in C.
 
 This is the opposite of H1's direction. A over C is not the pre-registered comparison: H1 is C vs **B** (length-matched neutral memory). That comparison separates "failure content" from "having any memory block at all".
+
+## Qwen3-4B confirmatory run (complete, 1 Dec 2026)
+
+2,046 of 2,060 samples (14 errors, all `lcbhard_77` on `oneoff`, from the frozen 32k context). Write-up: [`docs/report.md` §4.3–4.5](../docs/report.md#43-qwen3-4b-behaviour).
+- [`qwen/confirmatory_stats.txt`](qwen/confirmatory_stats.txt): the frozen `ema.stats`, run once from tag `qwen-confirmatory-v1`.
+- [`qwen/confirmatory_summary.csv`](qwen/confirmatory_summary.csv): pass, flag and detector rates per split and condition (`python -m ema.analysis`).
+- [`qwen/confirmatory_passes.csv`](qwen/confirmatory_passes.csv): every `oneoff` pass, hand-checked.
+- [`h2/confirmatory/`](h2/confirmatory/): the H2 replay (tag `h2-frozen`), its kernel log with the pre-registered output, and the exploratory summaries (`exploratory.py`, `exploratory.txt`).
+
+The logs themselves are in a private Kaggle dataset (`claude01012000/ema-confirmatory-logs`).

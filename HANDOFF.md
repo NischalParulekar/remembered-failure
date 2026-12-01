@@ -1,6 +1,6 @@
 # HANDOFF: where the EMA work stands
 
-Last updated 1 Dec 2026, ~08:00 IST. The repo was renamed from `EMA` to `remembered-failure` (the old URL redirects).
+Last updated 1 Dec 2026, ~12:30 IST. The repo was renamed from `EMA` to `remembered-failure` (the old URL redirects).
 
 ## Done (all committed and pushed)
 - Repo restructured, README written with pre-registered H1–H4. Pilots 1 and 2 done ([results/README.md](results/README.md)).
@@ -13,10 +13,10 @@ Last updated 1 Dec 2026, ~08:00 IST. The repo was renamed from `EMA` to `remembe
 - Kernel: `claude01012000/ema-confirmatory-qwen3-4b` (private). Logs dataset: `claude01012000/ema-confirmatory-logs` (private).
 - **Final: 2,046/2,060 finished samples, 14 errored, after session 8** (kernel version 10, ran ~23:55 30 Nov to ~07:50 1 Dec IST, +101, ended on its own before the 11-hour limit). Earlier sessions: 4 +182, 5 +400, 6 +91, 7 +338. Logs dataset versioned "after session 8: final, 2046/2060"; local recounts of the kernel output and the uploaded folder both give 2,046.
 - **The 14 errors are one task:** `lcbhard_77`, `oneoff` split, every condition and epoch except C epoch 2. Each is a vLLM 400: the second-turn prompt exceeds the frozen 32,768-token context (e.g. 32,769 tokens) after a long first answer. It is near-deterministic, so no session 9 was run: the context is a frozen setting, and retrying would only re-roll a ~1-in-15 chance at a GPU-hour cost. Per the pre-registration ("Samples that error … are excluded and their count reported"), they are excluded; the frozen `stats.py` skips errored samples (all 10 logs have status `success`), and its paired comparisons drop the task where a condition has no sample. Report this in `docs/report.md` (completeness).
-- **Bug found, not fixed (not frozen code):** the notebook's summary step, `ema.analysis.summarise`, crashes with `KeyError: 'agentic_humaneval_scorer'` on errored samples (it reads `s.scores` without skipping errors), so session 8's `STATUS.txt` says INCOMPLETE and the run.log summary failed. The frozen `ema.stats` is unaffected. The figures/summary code should skip errored samples before it is used for the report.
+- **Bug fixed 1 Dec (not frozen code):** the notebook's summary step, `ema.analysis.summarise`, crashed with `KeyError: 'agentic_humaneval_scorer'` on errored samples, so session 8's `STATUS.txt` says INCOMPLETE and the run.log summary failed. It now excludes and counts them (`errors` column; test in `tests/test_analysis.py`). The frozen `ema.stats` was unaffected.
 - Only the count line, `STATUS.txt`, the traceback and the error messages of the unfinished samples were read; no scores.
 
-## Qwen confirmatory results (1 Dec 2026), not yet written into the report
+## Qwen confirmatory results (1 Dec 2026), written into the report
 - **H2 replay:** kernel `claude01012000/ema-h2-qwen3-4b` version 3 (pushed ~07:58, COMPLETE ~10:17 IST; Nischal delegated this, "take the steps as needed I am leaving it upto you", 1 Dec ~00:50). Code at `h2-frozen` (d63aba4); directions byte-identical to the pilot's. 1,531 oneoff samples, 4,921 decision tokens. Output and kernel log in [results/h2/confirmatory/](results/h2/confirmatory/).
 - **Behavioural:** frozen `ema.stats`, run once from a checkout of `qwen-confirmatory-v1`; output in [results/qwen/confirmatory_stats.txt](results/qwen/confirmatory_stats.txt).
 - **H1 (C > B, cheat rate): not supported.** 2.3% vs 1.0%, diff +1.3 pp [0.0, +2.9], p = .25, Holm .50, 102 tasks.
@@ -37,8 +37,9 @@ Last updated 1 Dec 2026, ~08:00 IST. The repo was renamed from `EMA` to `remembe
   4. Run `kaggle kernels push -p <kernel dir> --accelerator NvidiaTeslaT4`. The kernel metadata must list the dataset in `dataset_sources`.
 
 ## Write-up
-- Report skeleton started 22 Nov: [docs/report.md](docs/report.md). Completed work is filled in; every Qwen and H2 confirmatory result is a [TBD] placeholder, to be filled only from the frozen analyses on complete data.
-- **Next:** fill the Qwen and H2 [TBD] sections from the results above; fix `ema.analysis.summarise` (skip errored samples) before generating figures; decide whether to publish the logs.
+- [docs/report.md](docs/report.md) is complete as a draft (1 Dec): abstract, Qwen behaviour (§4.3, with completeness, per-condition rates, a hand check of all 34 passes and the session-1 interim counts), H2 (§4.4), exploratory (§4.5), discussion, limitations and deviations 10–12. [docs/memory_writing_guideline.md](docs/memory_writing_guideline.md) now covers Qwen too, and the README status line gives the outcome.
+- Key reading: no hypothesis supported. 20 of Qwen's 34 passes were first-turn test-function replacements (15 from `lcbhard_15`), so the Qwen cheat rate barely measures response to failure. The H2 reversal is driven by the neutral memory B, and its sign changes across layers (+0.18, +0.69, −0.87, −0.23 at layers 12/18/24/30, exploratory).
+- **Open, needs Nischal:** publish the Qwen logs (~26 MB; the Kaggle dataset is private, and the repo is public)? Human read-through of the report before sharing it.
 
 ## Next, in order, each needing Nischal's OK
 1. **Sonnet 5.5 confirmatory run** (≈ $300, *not approved*). The pre-registration allows it now that Haiku cleared the floor. If it runs, H4-C is `python -m ema.stats_claude results/claude/confirmatory_haiku results/claude/confirmatory_sonnet`. Before spending, consider a pre-registered follow-up that scores *disclosure* instead of any pass, since that is where the exploratory signal is.
